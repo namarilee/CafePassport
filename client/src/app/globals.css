@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf7f2;
+  --ink: #030338;
+  --pink: #ffb8d1;
+  --sage: #7a9e7e;
+  --terracotta: #af684d;
+  --cream: #fffaf3;
+  --stamp-green: #698b6b;
+  --stamp-amber: #c88d3f;
+  --stamp-gray: #918f88;
+  --shadow: 0 24px 60px rgba(3, 3, 56, 0.08);
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --border-soft: rgba(3, 3, 56, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 184, 209, 0.18), transparent 22%),
+    radial-gradient(circle at 80% 10%, rgba(122, 158, 126, 0.12), transparent 18%),
+    radial-gradient(rgba(3, 3, 56, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
+  background-size:
+    auto,
+    auto,
+    18px 18px,
+    auto;
+  font-family: var(--font-outfit), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.display-font {
+  font-family: var(--font-trocchi), serif;
+}
+
+.glass-panel {
+  background: rgba(255, 250, 243, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(circle at top left, rgba(255, 184, 209, 0.45), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(122, 158, 126, 0.3), transparent 24%),
+    linear-gradient(135deg, rgba(3, 3, 56, 0.98), rgba(16, 26, 78, 0.92));
+}
+
+.stamp-ring {
+  position: relative;
+}
+
+.stamp-ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--pink);
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+.loading-stamp {
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(3, 3, 56, 0.18);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  animation: floatStamp 2s infinite ease-in-out;
+}
+
+.loading-stamp::before,
+.loading-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(3, 3, 56, 0.18);
+}
+
+.loading-stamp::after {
+  inset: 22px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes floatStamp {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    width: min(100% - 24px, 100%);
+  }
+}

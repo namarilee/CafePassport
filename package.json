@@ -1,0 +1,17 @@
+{
+  "name": "cafe-passport",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build",
+    "start:client": "npm --prefix client run start",
+    "start:server": "npm --prefix server run start",
+    "check:server": "node --check server/index.js"
+  }
+}
